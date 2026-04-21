@@ -4,14 +4,39 @@ package org.example;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        import java.util.Random;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+        public class TicTacToeToss {
+            public static void main(String[] args) {
+
+                Random rand = new Random();
+                int toss = rand.nextInt(2);
+
+                String player1 = "Player 1";
+                String player2 = "Player 2";
+
+                char player1Symbol, player2Symbol;
+                String currentPlayer;
+                char currentSymbol;
+
+                if (toss == 0) {
+                    currentPlayer = player1;
+                    player1Symbol = 'X';
+                    player2Symbol = 'O';
+                    currentSymbol = player1Symbol;
+                } else {
+                    currentPlayer = player2;
+                    player2Symbol = 'X';
+                    player1Symbol = 'O';
+                    currentSymbol = player2Symbol;
+                }
+
+                System.out.println("Toss Result: " + toss);
+                System.out.println(currentPlayer + " will start first.");
+                System.out.println(player1 + " symbol: " + player1Symbol);
+                System.out.println(player2 + " symbol: " + player2Symbol);
+                System.out.println("Current Player: " + currentPlayer + " (" + currentSymbol + ")");
+            }
         }
     }
 }
